@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="С днём рождения, Лена! Персональный сюрприз.">
+  <title>С днём рождения, Лена!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+    <div class="sparkles"></div>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- 1. Hero -->
+  <header class="hero section" id="top">
+    <p class="hero__eyebrow">24 мая · только для тебя</p>
+    <!-- ЗАМЕНИТЬ: дата или подпись в hero -->
+    <h1 class="hero__title">
+      <span class="hero__title-line">Лена,</span>
+      <span class="hero__title-line hero__title-line--accent">с днём рождения</span>
+    </h1>
+    <p class="hero__subtitle">
+      Небольшой digital-сюрприз: тёплые слова, твои фотографии
+      и интерактивный выбор подарка — с лёгкой иронией и без лишней сладости.
+    </p>
+    <button type="button" class="btn btn--primary" id="start-btn" data-scroll="intro">
+      Открыть сюрприз
+      <span class="btn__shine" aria-hidden="true"></span>
+    </button>
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span>листай вниз</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Подводка -->
+    <section class="intro section reveal" id="intro">
+      <div class="section__inner">
+        <span class="section__label">для тебя</span>
+        <h2 class="section__title">Один день — много поводов улыбнуться</h2>
+        <p class="section__text">
+          <!-- ЗАМЕНИТЬ: персональный текст подводки -->
+          Ты — человек, с которым хочется отмечать даже обычные вторники.
+          Этот лендинг — не официальное поздравление из HR, а маленький праздник
+          в твоей эстетике: стильно, тепло и с правом на шутку.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Галерея -->
+    <section class="gallery section reveal" id="gallery">
+      <div class="section__inner">
+        <span class="section__label">моменты</span>
+        <h2 class="section__title">Лена в кадре</h2>
+        <p class="section__text gallery__hint">
+          Несколько любимых кадров — как открытка, только в digital.
+        </p>
+
+        <!--
+          ЗАМЕНИТЬ ФОТО: файлы assets/images/lena-1.jpg … lena-6.jpg
+          Портреты — в --tall / --portrait, альбомное (сейчас lena-4) — в --wide --landscape
+        -->
+        <div class="gallery__grid" id="gallery-grid">
+          <figure class="gallery__item gallery__item--tall gallery__item--portrait" data-index="0">
+            <button type="button" class="gallery__trigger" aria-label="Открыть фото 1">
+              <img
+                src="assets/images/lena-1.jpg"
+                alt="Лена — фото 1"
+                width="960"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+                class="gallery__img"
+              >
+            </button>
+          </figure>
+          <figure class="gallery__item gallery__item--portrait" data-index="1">
+            <button type="button" class="gallery__trigger" aria-label="Открыть фото 2">
+              <img
+                src="assets/images/lena-2.jpg"
+                alt="Лена — фото 2"
+                width="959"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+                class="gallery__img"
+              >
+            </button>
+          </figure>
+          <figure class="gallery__item gallery__item--portrait" data-index="2">
+            <button type="button" class="gallery__trigger" aria-label="Открыть фото 3">
+              <img
+                src="assets/images/lena-3.jpg"
+                alt="Лена — фото 3"
+                width="1050"
+                height="1400"
+                loading="lazy"
+                decoding="async"
+                class="gallery__img"
+              >
+            </button>
+          </figure>
+          <figure class="gallery__item gallery__item--wide gallery__item--landscape" data-index="3">
+            <button type="button" class="gallery__trigger" aria-label="Открыть фото 4">
+              <img
+                src="assets/images/lena-4.jpg"
+                alt="Лена — фото 4"
+                width="1400"
+                height="1050"
+                loading="lazy"
+                decoding="async"
+                class="gallery__img"
+              >
+            </button>
+          </figure>
+          <figure class="gallery__item gallery__item--tall gallery__item--portrait" data-index="4">
+            <button type="button" class="gallery__trigger" aria-label="Открыть фото 5">
+              <img
+                src="assets/images/lena-5.jpg"
+                alt="Лена — фото 5"
+                width="960"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+                class="gallery__img"
+              >
+            </button>
+          </figure>
+          <figure class="gallery__item gallery__item--portrait" data-index="5">
+            <button type="button" class="gallery__trigger" aria-label="Открыть фото 6">
+              <img
+                src="assets/images/lena-6.jpg"
+                alt="Лена — фото 6"
+                width="960"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+                class="gallery__img"
+              >
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Выбор подарка -->
+    <section class="gifts section reveal" id="gifts">
+      <div class="section__inner">
+        <span class="section__label">интерактив</span>
+        <h2 class="section__title">Какой подарок тебя ждёт в честь дня рождения?</h2>
+        <p class="section__text">Выбери карточку — дальше будет сюрприз (обещаем, без скучных PDF).</p>
+
+        <div class="gifts__grid" id="gifts-grid" role="list">
+          <button type="button" class="gift-card" data-gift="zya" role="listitem">
+            <span class="gift-card__icon" aria-hidden="true">🎀</span>
+            <span class="gift-card__tag">shopping mode</span>
+            <h3 class="gift-card__title">Сертификат в ЗЯ</h3>
+            <p class="gift-card__desc">5000 ₽ на то, что точно порадует</p>
+          </button>
+
+          <button type="button" class="gift-card" data-gift="lichi" role="listitem">
+            <span class="gift-card__icon" aria-hidden="true">✨</span>
+            <span class="gift-card__tag">wishlist approved</span>
+            <h3 class="gift-card__title">Подарок из вишлиста</h3>
+            <p class="gift-card__desc">Магазин Lichi — твой вкус, моя охота</p>
+          </button>
+
+          <button type="button" class="gift-card gift-card--legend" data-gift="offer" role="listitem">
+            <span class="gift-card__badge">wishlist level: legend</span>
+            <span class="gift-card__icon" aria-hidden="true">📈</span>
+            <h3 class="gift-card__title">Оффер с большей зарплатой</h3>
+            <p class="gift-card__desc">Звучит роскошно, но вообще не факт</p>
+          </button>
+
+          <button type="button" class="gift-card gift-card--wine" data-gift="restaurant" role="listitem">
+            <span class="gift-card__icon gift-card__icon--wine" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M10 4h12v2c0 6-4 10-6 12v10h-2V18C12 16 8 12 8 6V4zm2 2v.5c0 4.5 3 7.5 4 8.5 1-1 4-4 4-8.5V6H12z"/></svg>
+            </span>
+            <span class="gift-card__tag">evening edition</span>
+            <h3 class="gift-card__title">Ресторан и хорошее вино</h3>
+            <p class="gift-card__desc">Вечер, бокалы, разговоры без дедлайнов</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Результат -->
+    <section class="result section" id="result" hidden>
+      <div class="section__inner result__box" id="result-box">
+        <span class="result__emoji" id="result-emoji" aria-hidden="true"></span>
+        <h2 class="result__title" id="result-title"></h2>
+        <p class="result__text" id="result-text"></p>
+        <button type="button" class="btn btn--ghost" id="result-retry">Выбрать другой вариант</button>
+      </div>
+    </section>
+
+    <!-- 6. Финал -->
+    <section class="finale section reveal" id="finale">
+      <div class="section__inner finale__inner">
+        <div class="finale__glow" aria-hidden="true"></div>
+        <h2 class="finale__title">Лена, ты — главный подарок этого дня</h2>
+        <p class="finale__text">
+          <!-- ЗАМЕНИТЬ: финальное личное послание -->
+          Спасибо, что ты есть: за смех, за стиль, за честность и за то,
+          что делаешь жизнь вокруг чуть красивее. Пусть этот год принесёт
+          тебе радость без срока годности, вино без плохого похмелья
+          и сюрпризы только приятные — как этот, но в реальности тоже.
+        </p>
+        <p class="finale__sign">С любовью и теплом · твой digital-сюрприз</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Сделано с любовью для Лены · <span id="year"></span></p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть">&times;</button>
+    <img class="lightbox__img" id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
